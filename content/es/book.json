@@ -47,17 +47,17 @@
     "rows": [
       [
         "8 días o más antes del viaje",
-        "Reembolso del 100%"
+        "Cancelación gratis"
       ],
       [
         "De 2 a 7 días antes",
-        "Reembolso del 50%"
+        "50% del precio del viaje"
       ],
       [
         "El día anterior o el mismo día",
-        "Sin reembolso"
+        "100% del precio del viaje"
       ]
     ],
-    "note": "Se aplica al depósito que hayas pagado."
+    "note": "El cargo se calcula sobre el precio total del viaje reservado. También se aplica si cancelas en el momento, el mismo día."
   }
 }

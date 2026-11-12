@@ -47,17 +47,17 @@
     "rows": [
       [
         "8 hari atau lebih sebelum hari H",
-        "Refund 100%"
+        "Gratis pembatalan"
       ],
       [
         "2 sampai 7 hari sebelumnya",
-        "Refund 50%"
+        "50% dari harga trip"
       ],
       [
         "Sehari sebelumnya atau di hari H",
-        "Tidak ada refund"
+        "100% dari harga trip"
       ]
     ],
-    "note": "Berlaku untuk deposit yang sudah Anda bayar."
+    "note": "Biaya dihitung dari harga penuh trip yang Anda pesan. Ini juga berlaku kalau batal di tempat pada hari H."
   }
 }

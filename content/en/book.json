@@ -47,17 +47,17 @@
     "rows": [
       [
         "8 days or more before your trip",
-        "100% refund"
+        "Free cancellation"
       ],
       [
         "2 to 7 days before",
-        "50% refund"
+        "50% of the trip price"
       ],
       [
         "The day before or on the day",
-        "No refund"
+        "100% of the trip price"
       ]
     ],
-    "note": "Applies to the deposit you have paid."
+    "note": "The fee is based on the full price of the trip you booked. This also applies if you cancel on the spot on the day."
   }
 }
