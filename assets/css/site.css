@@ -810,3 +810,12 @@ button.stask.btn{border:0;font:inherit;cursor:pointer;font-size:13.5px;padding:1
 .bk-copy:hover{background:#d8efe3}
 .bk-line svg{color:#06C755}
 .bk-line{color:#06A04A}
+
+/* cancellation policy under the booking form */
+.bk-cancel{border-top:1px solid #E1E6E3;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.bk-cancel b{font-size:14.5px;color:#111}
+.bk-cancel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bk-cancel li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#3C4A44}
+.bk-cancel li strong{white-space:nowrap;font-weight:800}
+.bk-c0 strong{color:#0C7A49}.bk-c1 strong{color:#B8770B}.bk-c2 strong{color:#C0392B}
+.bk-cancel small{font-size:12.5px;color:#5C6B64}

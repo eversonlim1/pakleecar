@@ -182,6 +182,10 @@
       {
         "q": "¿Cómo reservo?",
         "a": "Escríbeme por WhatsApp o mándame un correo con tus fechas, y seguimos desde ahí."
+      },
+      {
+        "q": "¿Y si tengo que cancelar?",
+        "a": "Si cancelas 8 días o más antes del viaje, te devuelvo todo el depósito. Entre 7 y 2 días antes, el 50%. El día anterior o el mismo día no hay reembolso."
       }
     ]
   },

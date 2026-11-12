@@ -41,5 +41,23 @@
   "quote": "Pak Lee te enviará un presupuesto",
   "priceNote": "Por vehículo · combustible, peajes y seguro incluidos",
   "askWa": "¿Tienes una pregunta? Escríbenos por WhatsApp",
-  "or": "o"
+  "or": "o",
+  "cancel": {
+    "title": "Política de cancelación",
+    "rows": [
+      [
+        "8 días o más antes del viaje",
+        "Reembolso del 100%"
+      ],
+      [
+        "De 2 a 7 días antes",
+        "Reembolso del 50%"
+      ],
+      [
+        "El día anterior o el mismo día",
+        "Sin reembolso"
+      ]
+    ],
+    "note": "Se aplica al depósito que hayas pagado."
+  }
 }

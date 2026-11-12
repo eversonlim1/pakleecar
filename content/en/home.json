@@ -182,6 +182,10 @@
       {
         "q": "How do I book?",
         "a": "Message me on WhatsApp or send an email with your dates, and we'll go from there."
+      },
+      {
+        "q": "What if I need to cancel?",
+        "a": "Cancel 8 days or more before your trip and your deposit is refunded in full. From 7 to 2 days before, 50% is refunded. The day before or on the day, there is no refund."
       }
     ]
   },

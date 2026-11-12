@@ -41,5 +41,23 @@
   "quote": "Pak Lee akan kirim penawaran harga",
   "priceNote": "Per mobil · sudah termasuk bensin, tol & asuransi",
   "askWa": "Mau tanya dulu? Chat lewat WhatsApp",
-  "or": "atau"
+  "or": "atau",
+  "cancel": {
+    "title": "Kebijakan pembatalan",
+    "rows": [
+      [
+        "8 hari atau lebih sebelum hari H",
+        "Refund 100%"
+      ],
+      [
+        "2 sampai 7 hari sebelumnya",
+        "Refund 50%"
+      ],
+      [
+        "Sehari sebelumnya atau di hari H",
+        "Tidak ada refund"
+      ]
+    ],
+    "note": "Berlaku untuk deposit yang sudah Anda bayar."
+  }
 }

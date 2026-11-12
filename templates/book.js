@@ -79,6 +79,11 @@ ${chips('dest', [['nami', data.nami], ['vivaldi', data.vivaldi], ['sokcho', data
 <p class="bk-err" id="bkErr" role="alert" hidden>${esc(data.required)}</p>
 <button class="pbtn pbtn-or bk-submit" type="submit">${esc(data.submit)}</button>
 <p class="bk-note">${esc(data.note)}</p>
+<div class="bk-cancel">
+<b>${esc(data.cancel.title)}</b>
+<ul>${data.cancel.rows.map(([when, refund], i) => `<li class="bk-c${i}"><span>${esc(when)}</span><strong>${esc(refund)}</strong></li>`).join('')}</ul>
+<small>${esc(data.cancel.note)}</small>
+</div>
 </form>
 <p class="bk-or"><span>${esc(data.or)}</span></p>
 <a class="pbtn bk-wa${line ? ' bk-line' : ''}" href="${askHref}" target="_blank" rel="noopener">${line ? LINE_ICON : WA_ICON}${esc(data.askWa)}</a>

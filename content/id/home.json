@@ -182,6 +182,10 @@
       {
         "q": "Bagaimana cara bookingnya?",
         "a": "Kirim pesan ke WhatsApp saya atau email dengan tanggal Anda, nanti kita lanjut dari situ."
+      },
+      {
+        "q": "Bagaimana kalau saya harus membatalkan?",
+        "a": "Kalau batal 8 hari atau lebih sebelum hari H, deposit dikembalikan penuh. Antara 7 sampai 2 hari sebelumnya, dikembalikan 50%. Sehari sebelumnya atau di hari H, deposit tidak dikembalikan."
       }
     ]
   },

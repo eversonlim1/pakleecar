@@ -41,5 +41,23 @@
   "quote": "Pak Lee will send you a quote",
   "priceNote": "Per vehicle · fuel, tolls & insurance included",
   "askWa": "Have a question first? Ask on WhatsApp",
-  "or": "or"
+  "or": "or",
+  "cancel": {
+    "title": "Cancellation policy",
+    "rows": [
+      [
+        "8 days or more before your trip",
+        "100% refund"
+      ],
+      [
+        "2 to 7 days before",
+        "50% refund"
+      ],
+      [
+        "The day before or on the day",
+        "No refund"
+      ]
+    ],
+    "note": "Applies to the deposit you have paid."
+  }
 }
