@@ -795,7 +795,7 @@ button.stask.btn{border:0;font:inherit;cursor:pointer;font-size:13.5px;padding:1
 /* "or ask on WhatsApp" under the booking form and on /thanks/ */
 .bk-or{display:flex;align-items:center;gap:14px;margin:26px 0 14px;color:#5C6B64;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .bk-or::before,.bk-or::after{content:'';flex:1;height:1px;background:#D3DAD6}
-.bk-wa{display:flex;width:100%;gap:10px;background:#fff;color:#128C4A;font-size:15.5px}
+.bk-wa{display:flex;width:100%;gap:10px;background:#fff;color:#128C4A;font-size:15.5px;white-space:normal;text-align:left;padding-left:18px;padding-right:18px}
 .bk-wa svg{flex-shrink:0;color:#25D366}
 .bk-done .bk-wa{display:inline-flex;width:auto;margin:14px auto 0}
 .bk-done .pbtn{margin-left:auto;margin-right:auto}
