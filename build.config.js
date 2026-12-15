@@ -2,6 +2,9 @@ const SITE_URL = 'https://pakleecar.com';
 const LANGS = ['id', 'en', 'es', 'ja', 'th'];
 const DEFAULT_LANG = 'en';
 
+// 합승 투어 운영 여부. false면 메뉴에서 빠지고 페이지는 "준비 중"으로 나온다.
+const SHARE_TOUR_OPEN = false;
+
 const PAGES = [
   { slug: 'home',                              type: 'home',      priority: '1.0' },
   { slug: 'share-tour',                        type: 'shareTour', priority: '0.8' },
@@ -24,4 +27,4 @@ function pageUrl(lang, slug) {
   return slug === 'home' ? `/${lang}/` : `/${lang}/${slug}/`;
 }
 
-module.exports = { SITE_URL, LANGS, DEFAULT_LANG, PAGES, pageUrl };
+module.exports = { SITE_URL, LANGS, DEFAULT_LANG, SHARE_TOUR_OPEN, PAGES, pageUrl };

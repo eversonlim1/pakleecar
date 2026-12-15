@@ -35,8 +35,16 @@ test('영상 페이지에 릴 6개와 VideoObject 6개가 있다', () => {
   assert.strictEqual((h.match(/"@type":"VideoObject"/g) || []).length, 6);
 });
 
-test('공유투어 페이지가 예약 API를 호출한다', () => {
-  assert.match(read('en/share-tour/index.html'), /\/api\/bookings/);
+test('합승 투어: 운영 중이면 예약 API 호출, 아니면 준비 중만 표시하고 메뉴·가이드 링크가 없다', () => {
+  const { SHARE_TOUR_OPEN } = require('../build.config');
+  for (const l of ['id', 'en', 'es', 'ja', 'th']) {
+    const h = read(`${l}/share-tour/index.html`);
+    if (SHARE_TOUR_OPEN) { assert.match(h, /\/api\/bookings/); continue; }
+    assert.doesNotMatch(h, /\/api\/bookings|30%|₩60/);
+    for (const p of ['', 'guide/korea-transport-vs-private-car/']) {
+      assert.doesNotMatch(read(`${l}/${p}index.html`), new RegExp(`<a [^>]*href="/${l}/share-tour/"`));
+    }
+  }
 });
 
 test('예약 완료 페이지는 언어 공통 /thanks/ 하나이고 noindex, 사이트맵에 없다', () => {

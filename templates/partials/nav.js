@@ -1,5 +1,5 @@
 const { esc, img } = require('../../src/html');
-const { pageUrl } = require('../../build.config');
+const { pageUrl, SHARE_TOUR_OPEN } = require('../../build.config');
 
 const { contact } = require('../../src/contact');
 const BOOK = { en: 'Book now', id: 'Booking', es: 'Reservar', ja: '予約する', th: 'จองเลย' };
@@ -16,7 +16,7 @@ module.exports = function nav(lang, t) {
     { href: l('videos'), text: t.videos },
     { href: `${l('home')}#car`, text: t.car },
     { href: `${l('home')}#rates`, text: t.rates },
-    { href: l('share-tour'), text: t.shareTour }
+    ...(SHARE_TOUR_OPEN ? [{ href: l('share-tour'), text: t.shareTour }] : [])
   ];
   const desktopLinks = links.map(
     x => `<li><a href="${x.href}">${esc(x.text)}</a></li>`

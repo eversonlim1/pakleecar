@@ -1,4 +1,4 @@
-const { SITE_URL, PAGES } = require('../build.config');
+const { SITE_URL, PAGES, SHARE_TOUR_OPEN } = require('../build.config');
 
 function abs(p) { return SITE_URL + p; }
 
@@ -25,7 +25,9 @@ Pak Lee is an independent private driver based in Seoul. He offers a Hyundai Sta
 - All prices include fuel, tolls and insurance; parking and entrance tickets are not included
 - Vehicle seats up to 8 passengers with luggage; most comfortable at 5–6
 - Halal-friendly: the driver identifies genuinely halal restaurants (not just self-labeled ones) and builds in prayer-time stops
-- Shared/split-cost tours are available for solo travellers or small groups (see the Share Tour page)
+${SHARE_TOUR_OPEN
+    ? '- Shared/split-cost tours are available for solo travellers or small groups (see the Share Tour page)'
+    : '- Shared/split-cost tours are not available yet (coming soon); only private cars are offered'}
 - Contact: WhatsApp +82 10-9415-7859, email pakleecar@gmail.com
 - Site languages: Indonesian, English, Spanish, Japanese, Thai
 - Instagram: https://www.instagram.com/paklee.carkorea/

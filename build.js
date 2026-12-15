@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { LANGS, PAGES, pageUrl } = require('./build.config');
+const { LANGS, PAGES, SHARE_TOUR_OPEN, pageUrl } = require('./build.config');
 const { load } = require('./src/content');
 const layout = require('./templates/layout');
 const S = require('./src/schema');
@@ -12,13 +12,16 @@ const tour = require('./templates/tour');
 const guide = require('./templates/guide');
 const guideHub = require('./templates/guide-hub');
 const videos = require('./templates/videos');
-const shareTour = require('./templates/share-tour');
+const shareTourFull = require('./templates/share-tour');
+const shareTourSoon = require('./templates/share-tour-soon');
 const book = require('./templates/book');
 const thanks = require('./templates/thanks');
 const reels = require('./content/reels.json');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
+
+const shareTour = SHARE_TOUR_OPEN ? shareTourFull : shareTourSoon.render;
 
 const TEMPLATES = { home, tour, guide, guideHub, videos, shareTour };
 
@@ -104,7 +107,10 @@ function build() {
     const tpl = TEMPLATES[page.type];
     if (!tpl) continue; // 아직 구현되지 않은 페이지 타입은 건너뛴다
     for (const lang of LANGS) {
-      const data = load(lang, page.slug);
+      let data = load(lang, page.slug);
+      if (page.type === 'shareTour' && !SHARE_TOUR_OPEN) {
+        data = shareTourSoon.soonData(lang, data, load(lang, 'home').seo.ogImage);
+      }
       const body = tpl({ lang, data, reels }) + cta(data.cta, lang);
       const html = layout({
         lang, slug: page.slug, seo: data.seo,

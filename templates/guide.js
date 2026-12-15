@@ -1,8 +1,17 @@
 const { esc } = require('../src/html');
-const { pageUrl } = require('../build.config');
+const { pageUrl, SHARE_TOUR_OPEN } = require('../build.config');
+
+// While Share Tour is closed, drop its whole section: heading, paragraph, link.
+function visible(blocks) {
+  const i = blocks.findIndex(b => b.type === 'link' && b.slug === 'share-tour');
+  if (SHARE_TOUR_OPEN || i < 0) return blocks;
+  let start = i;
+  while (start > 0 && blocks[start].type !== 'h2') start--;
+  return [...blocks.slice(0, start), ...blocks.slice(i + 1)];
+}
 
 module.exports = function guide({ lang, data }) {
-  const blocks = data.blocks.map(b => {
+  const blocks = visible(data.blocks).map(b => {
     if (b.type === 'h2') return `<h2>${esc(b.text)}</h2>`;
     if (b.type === 'p') return `<p>${esc(b.text)}</p>`;
     if (b.type === 'list') return `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
