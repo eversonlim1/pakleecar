@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Lee Car — 예약 스케줄</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;background:#F3F4F6;color:#1F2937;padding:1rem .6rem 3rem}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:1.3rem;margin-bottom:1rem}
+.card{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:1rem}
+label{display:block;font-size:.82rem;font-weight:600;margin:.7rem 0 .25rem}
+input,select,textarea{width:100%;padding:.55rem;border:1px solid #D1D5DB;border-radius:8px;font-size:.95rem;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}
+button{background:#E8640A;color:#fff;border:none;border-radius:8px;padding:.6rem 1rem;font-weight:700;cursor:pointer;font-size:.9rem}
+button.secondary{background:#6B7280}
+button.danger{background:#DC2626}
+button.ghost{background:#fff;color:#1F2937;border:1px solid #D1D5DB}
+.err{color:#DC2626;font-size:.85rem;margin-top:.5rem}
+.hidden{display:none!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.7rem}
+.bar h2{font-size:1.15rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow{font-size:.75rem;text-align:center;color:#6B7280;padding:.2rem 0}
+.dow:first-child{color:#DC2626}
+.day{min-height:74px;background:#F9FAFB;border-radius:6px;padding:3px;font-size:.72rem;cursor:pointer;overflow:hidden}
+.day.other{opacity:.35}
+.day.today{outline:2px solid #E8640A}
+.day .n{font-weight:700;font-size:.78rem}
+.ev{display:block;margin-top:2px;padding:1px 3px;border-radius:4px;background:#FDE7D6;color:#9A3412;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.hold{background:#E5E7EB;color:#374151}
+.ev.cancelled{background:#fff;color:#9CA3AF;text-decoration:line-through}
+.item{border-left:4px solid #E8640A;padding:.6rem .8rem;margin-top:.7rem;background:#FFFBF7;border-radius:6px;font-size:.9rem;line-height:1.55}
+.item.hold{border-color:#6B7280;background:#F9FAFB}
+.item.cancelled{border-color:#D1D5DB;color:#9CA3AF}
+.item b{font-size:.95rem}
+.item .act{margin-top:.4rem;display:flex;gap:.4rem}
+.item .act button{padding:.3rem .7rem;font-size:.8rem}
+.tag{display:inline-block;font-size:.7rem;padding:0 .4rem;border-radius:4px;background:#E5E7EB;margin-left:.3rem}
+.list .date{font-weight:700;margin-top:1rem;font-size:.9rem}
+.muted{color:#6B7280;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pak Lee Car — 예약 스케줄</h1>
+
+  <div class="card" id="loginCard">
+    <label for="password">비밀번호</label>
+    <input type="password" id="password" autocomplete="current-password">
+    <button style="margin-top:.8rem" onclick="login()">들어가기</button>
+    <div class="err hidden" id="loginErr">비밀번호가 맞지 않아요.</div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="bar">
+        <button class="ghost" onclick="moveMonth(-1)">◀</button>
+        <h2 id="monthTitle"></h2>
+        <button class="ghost" onclick="moveMonth(1)">▶</button>
+      </div>
+      <div class="cal" id="cal"></div>
+    </div>
+
+    <div class="card" id="dayCard">
+      <div class="bar">
+        <h2 id="dayTitle">다가오는 예약</h2>
+        <button onclick="openForm()">+ 예약 추가</button>
+      </div>
+      <div id="dayList" class="list"></div>
+    </div>
+
+    <div class="card hidden" id="formCard">
+      <h2 id="formTitle" style="font-size:1.1rem">예약 추가</h2>
+      <div class="grid2">
+        <div><label for="f-trip_date">날짜</label><input type="date" id="f-trip_date"></div>
+        <div><label for="f-start_time">픽업 시간</label><input type="time" id="f-start_time"></div>
+      </div>
+      <label for="f-places">지역·장소</label>
+      <input type="text" id="f-places" placeholder="예: 평창 — 모나 용평, 양떼목장">
+      <label for="f-pickup">픽업 장소</label>
+      <input type="text" id="f-pickup" placeholder="예: 로열호텔 명동">
+      <div class="grid2">
+        <div><label for="f-pax">인원</label><input type="number" id="f-pax" min="1"></div>
+        <div><label for="f-status">상태</label>
+          <select id="f-status"><option value="confirmed">확정</option><option value="hold">보류(계약금 전)</option><option value="cancelled">취소</option></select></div>
+      </div>
+      <label for="f-contact">손님 연락처</label>
+      <input type="text" id="f-contact" placeholder="왓츠앱·카카오톡 번호">
+      <div class="grid2">
+        <div><label for="f-total_krw">요금(원)</label><input type="number" id="f-total_krw" min="0" step="10000"></div>
+        <div><label for="f-deposit_krw">받은 계약금(원)</label><input type="number" id="f-deposit_krw" min="0" step="10000"></div>
+      </div>
+      <label for="f-deposit_date">계약금 받은 날</label>
+      <input type="date" id="f-deposit_date">
+      <label for="f-note">메모</label>
+      <textarea id="f-note" rows="2"></textarea>
+      <div style="margin-top:.9rem;display:flex;gap:.5rem">
+        <button onclick="save()">저장</button>
+        <button class="secondary" onclick="closeForm()">닫기</button>
+      </div>
+      <div class="err hidden" id="formErr"></div>
+    </div>
+    <p class="muted">구글 캘린더에도 같은 내용이 몇 시간 안에 반영돼요.</p>
+  </div>
+</div>
+
+<script>
+const FIELDS = ['trip_date','start_time','places','pickup','pax','status','contact','total_krw','deposit_krw','deposit_date','note'];
+const NUMS = ['pax','total_krw','deposit_krw'];
+const STATUS_KO = { confirmed: '확정', hold: '보류', cancelled: '취소' };
+let token = sessionStorage.getItem('pl_admin_token') || '';
+let items = [];
+let view = new Date(); view.setDate(1);
+let selected = null;
+let editingId = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = (n) => n == null ? '' : Number(n).toLocaleString('ko-KR') + '원';
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-token': token, ...(opts.headers || {}) } });
+  if (res.status === 401) { logout(); throw new Error('로그인이 풀렸어요. 다시 들어가 주세요.'); }
+  if (res.status === 204) return null;
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || '오류');
+  return body;
+}
+
+async function login() {
+  $('loginErr').classList.add('hidden');
+  const res = await fetch('/api/login/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('password').value }) });
+  if (!res.ok) { $('loginErr').classList.remove('hidden'); return; }
+  token = (await res.json()).token;
+  sessionStorage.setItem('pl_admin_token', token);
+  start();
+}
+function logout() { token = ''; sessionStorage.removeItem('pl_admin_token'); $('app').classList.add('hidden'); $('loginCard').classList.remove('hidden'); }
+
+async function start() {
+  $('loginCard').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  await load();
+}
+async function load() {
+  try { items = (await api('/api/admin-schedule/')).schedule; } catch (e) { alertBox(e.message); return; }
+  items.sort((a, b) => (a.trip_date + (a.start_time || '')).localeCompare(b.trip_date + (b.start_time || '')));
+  render();
+}
+function alertBox(msg) { $('dayList').innerHTML = `<p class="err">${esc(msg)}</p>`; }
+
+function moveMonth(d) { view.setMonth(view.getMonth() + d); render(); }
+
+function render() {
+  $('monthTitle').textContent = `${view.getFullYear()}년 ${view.getMonth()+1}월`;
+  const cal = $('cal');
+  cal.innerHTML = ['일','월','화','수','목','금','토'].map(d => `<div class="dow">${d}</div>`).join('');
+  const first = new Date(view); first.setDate(1 - first.getDay());
+  const todayIso = iso(new Date());
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(first); d.setDate(first.getDate() + i);
+    if (i >= 35 && d.getMonth() !== view.getMonth()) break;
+    const key = iso(d);
+    const evs = items.filter(x => x.trip_date === key);
+    const cls = ['day', d.getMonth() !== view.getMonth() ? 'other' : '', key === todayIso ? 'today' : ''].join(' ');
+    cal.insertAdjacentHTML('beforeend', `<div class="${cls}" onclick="pick('${key}')"><div class="n">${d.getDate()}</div>${
+      evs.map(x => `<span class="ev ${x.status}">${esc(x.start_time || '')} ${esc(x.places || '예약')}</span>`).join('')}</div>`);
+  }
+  renderList();
+}
+
+function pick(key) { selected = selected === key ? null : key; renderList(); $('dayCard').scrollIntoView({ behavior: 'smooth' }); }
+
+function card(x) {
+  const bal = x.total_krw == null ? null : x.total_krw - (x.deposit_krw || 0);
+  const lines = [
+    `<b>${esc(x.places || '예약')}</b><span class="tag">${STATUS_KO[x.status] || ''}</span>`,
+    (x.pickup || x.start_time) ? `픽업: ${esc([x.pickup, x.start_time].filter(Boolean).join(' / '))}` : '',
+    x.pax ? `인원: ${x.pax}명` : '',
+    x.contact ? `연락처: ${esc(x.contact)}` : '',
+    x.total_krw != null ? `요금: ${won(x.total_krw)}` : '',
+    x.deposit_krw != null ? `계약금: ${won(x.deposit_krw)} 받음${x.deposit_date ? ' (' + esc(x.deposit_date) + ')' : ''}` : '',
+    bal != null ? `<b>받아야 할 금액: ${won(bal)}</b>` : '',
+    x.note ? `메모: ${esc(x.note)}` : ''
+  ].filter(Boolean).join('<br>');
+  return `<div class="item ${x.status}">${lines}<div class="act"><button class="ghost" onclick="openForm(${x.id})">고치기</button><button class="danger" onclick="removeItem(${x.id})">삭제</button></div></div>`;
+}
+
+function renderList() {
+  const todayIso = iso(new Date());
+  let list, title;
+  if (selected) {
+    list = items.filter(x => x.trip_date === selected);
+    const [y, m, d] = selected.split('-');
+    title = `${Number(m)}월 ${Number(d)}일`;
+  } else {
+    list = items.filter(x => x.trip_date >= todayIso && x.status !== 'cancelled');
+    title = '다가오는 예약';
+  }
+  $('dayTitle').textContent = title;
+  if (!list.length) { $('dayList').innerHTML = '<p class="muted" style="margin-top:.6rem">예약이 없어요.</p>'; return; }
+  let html = '', last = '';
+  for (const x of list) {
+    if (!selected && x.trip_date !== last) {
+      const [y, m, d] = x.trip_date.split('-');
+      const dow = '일월화수목금토'[new Date(x.trip_date + 'T00:00:00').getDay()];
+      html += `<div class="date">${Number(m)}월 ${Number(d)}일 (${dow})</div>`;
+      last = x.trip_date;
+    }
+    html += card(x);
+  }
+  $('dayList').innerHTML = html;
+}
+
+function openForm(id) {
+  editingId = id || null;
+  const x = id ? items.find(i => i.id === id) : { trip_date: selected || '', status: 'confirmed' };
+  for (const f of FIELDS) $('f-' + f).value = x[f] == null ? '' : x[f];
+  $('formTitle').textContent = id ? '예약 고치기' : '예약 추가';
+  $('formErr').classList.add('hidden');
+  $('formCard').classList.remove('hidden');
+  $('formCard').scrollIntoView({ behavior: 'smooth' });
+}
+function closeForm() { $('formCard').classList.add('hidden'); editingId = null; }
+
+async function save() {
+  const body = {};
+  for (const f of FIELDS) {
+    const v = $('f-' + f).value.trim();
+    body[f] = v === '' ? null : (NUMS.includes(f) ? Number(v) : v);
+  }
+  try {
+    if (editingId) await api(`/api/admin-schedule/${editingId}/`, { method: 'PUT', body: JSON.stringify(body) });
+    else await api('/api/admin-schedule/', { method: 'POST', body: JSON.stringify(body) });
+  } catch (e) { $('formErr').textContent = e.message; $('formErr').classList.remove('hidden'); return; }
+  closeForm();
+  await load();
+}
+
+async function removeItem(id) {
+  const x = items.find(i => i.id === id);
+  if (!confirm(`${x.trip_date} ${x.places || ''} 예약을 지울까요? 되돌릴 수 없어요. (취소된 예약이면 '고치기'에서 상태를 취소로 바꾸는 걸 권해요)`)) return;
+  try { await api(`/api/admin-schedule/${id}/`, { method: 'DELETE' }); } catch (e) { alertBox(e.message); return; }
+  await load();
+}
+
+$('password').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+if (token) start();
+</script>
+</body>
+</html>

@@ -10,6 +10,8 @@ const DIST = path.join(ROOT, 'dist');
 function allHtml(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
+    // /schedule/ 은 비밀번호로 들어가는 내부 페이지라 검색용(SEO) 검사 대상이 아니다.
+    if (e.isDirectory() && dir === DIST && e.name === 'schedule') continue;
     if (e.isDirectory()) allHtml(p, out);
     else if (e.name.endsWith('.html')) out.push(p);
   }

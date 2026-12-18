@@ -140,6 +140,9 @@ function build() {
   const thanksAll = Object.fromEntries(LANGS.map(l => [l, load(l, 'thanks')]));
   write('thanks/index.html', thanks({ all: thanksAll, cssHref }));
 
+  // 사장님·기사님이 함께 보는 예약 스케줄(비밀번호 로그인, 검색엔진 제외).
+  write('schedule/index.html', fs.readFileSync(path.join(ROOT, 'schedule.html')));
+
   copyDir('assets', 'assets');
 
   const { sitemapXml, robotsTxt } = require('./src/sitemap');

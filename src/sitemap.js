@@ -26,6 +26,7 @@ function robotsTxt() {
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /schedule/
 
 Sitemap: ${SITE_URL}/sitemap.xml
 
