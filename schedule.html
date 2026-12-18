@@ -250,7 +250,9 @@ async function removeItem(id) {
 }
 
 $('password').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-if (token) start();
+// 컴퓨터 안에서 여는 판(127.0.0.1)은 비밀번호 없이 바로 연다.
+if (location.hostname === '127.0.0.1') { token = 'local'; start(); }
+else if (token) start();
 </script>
 </body>
 </html>
