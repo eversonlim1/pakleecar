@@ -92,6 +92,12 @@ ${picture({ src: vanVideo.thumb, alt: vanVideoTitle, width: 112, height: 112 })}
 <ul>${r.extra.items.map(x => `<li><span>${esc(x.name)}</span><b>${esc(x.price)}</b></li>`).join('')}</ul>
 </div>` : '';
 
+  // Mr. Hugo's review comes first; later guests are in review.more.
+  const reviews = [
+    { video: '/assets/video/review-hugo.mp4', poster: '/assets/img/review-hugo.jpg', ...data.review },
+    ...(data.review.more || [])
+  ];
+
   const faqs = data.faq.items.map(f =>
     `<details class="h-faq"><summary><i aria-hidden="true">Q</i>${esc(f.q)}</summary><div class="h-faq-a"><img src="/assets/img/paklee-avatar.jpg" alt="" width="28" height="28"><p>${esc(f.a)}</p></div></details>`
   ).join('\n');
@@ -164,15 +170,15 @@ ${block('03', data.faq.h2, '', `<div class="h-faqs">${faqs}</div>`)}
 </div>
 
 <div id="reviews">
-${block('04', data.review.h2, '', `<div class="h-review">
-<video class="h-review-video" src="/assets/video/review-hugo.mp4" poster="/assets/img/review-hugo.jpg"
- controls playsinline preload="none" aria-label="${esc(data.review.videoAlt)}"></video>
+${block('04', data.review.h2, '', reviews.map(rv => `<div class="h-review">
+<video class="h-review-video" src="${rv.video}" poster="${rv.poster}"
+ controls playsinline preload="none" aria-label="${esc(rv.videoAlt)}"></video>
 <div class="h-review-card">
 <div class="h-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-<blockquote>${esc(data.review.quote).replace(/\n/g, '<br>')}</blockquote>
-<div class="h-review-who"><b>${esc(data.review.name)}</b><span>${esc(data.review.date)}</span></div>
+<blockquote>${esc(rv.quote).replace(/\n/g, '<br>')}</blockquote>
+<div class="h-review-who"><b>${esc(rv.name)}</b><span>${esc(rv.date)}</span></div>
 </div>
-</div>`)}
+</div>`).join('\n'))}
 </div>
 </div></section>
 

@@ -198,7 +198,17 @@
     "quote": "Good evening Mr Lee\nWe were very happy to meet you, you were very helpfull and also very friendly.\nEverything on schedule, safe & smooth.\nWishing you always in a good health & succsess.\nRegards to your family and hope to see you again,soon.\nThanks a lot for today Mr Lee 🙏🙏",
     "name": "Mr. Hugo",
     "date": "2026.09.29",
-    "videoAlt": "Mr. Hugo's family waving goodbye after their trip with Pak Lee"
+    "videoAlt": "Mr. Hugo's family waving goodbye after their trip with Pak Lee",
+    "more": [
+      {
+        "video": "/assets/video/review-sahir-en.mp4",
+        "poster": "/assets/img/review-sahir-en.jpg",
+        "quote": "hi Lee, thankyou for driving us to Sokcho! we are surely a satisfied client 😊",
+        "name": "Pak Sahir",
+        "date": "2026.11",
+        "videoAlt": "Excursión de un día de Pak Sahir a Sokcho con Pak Lee: Seoraksan, mercado Jungang y playa de Sokcho"
+      }
+    ]
   },
   "cta": {
     "h2": "¿A dónde te gustaría ir?",

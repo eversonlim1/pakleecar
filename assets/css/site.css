@@ -819,3 +819,6 @@ button.stask.btn{border:0;font:inherit;cursor:pointer;font-size:13.5px;padding:1
 .bk-cancel li strong{white-space:nowrap;font-weight:800}
 .bk-c0 strong{color:#0C7A49}.bk-c1 strong{color:#B8770B}.bk-c2 strong{color:#C0392B}
 .bk-cancel small{font-size:12.5px;color:#5C6B64}
+
+/* more than one guest review stacked in block 04 */
+.h-review + .h-review{margin-top:32px}
